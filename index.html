@@ -61,12 +61,9 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:.96rem}
 tr:last-child td{border-bottom:0}
 td:first-child{color:var(--muted);width:40%}
-.buy{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-form{display:grid;gap:12px}
-label{font-size:.85rem;color:var(--muted)}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0e1216;color:var(--txt);font:inherit}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.buy-cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.buy-cta p{color:var(--muted);margin:12px 0 20px}
 .summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
 .summary li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 .summary li:last-child{border:0;font-weight:800;font-size:1.15rem}
@@ -169,32 +166,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <h2>Commander</h2>
     <p class="sub">Un seul exemplaire, neuf : premier arrivé, premier servi.</p>
     <div class="buy">
-      <form id="orderForm">
-        <div class="row">
-          <div><label for="prenom">Prénom</label><input id="prenom" name="prenom" required></div>
-          <div><label for="nom">Nom</label><input id="nom" name="nom" required></div>
-        </div>
-        <div><label for="email">E-mail</label><input id="email" name="email" type="email" required></div>
-        <div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel"></div>
-        <div><label for="adresse">Adresse de livraison</label><input id="adresse" name="adresse" required></div>
-        <div class="row">
-          <div><label for="cp">Code postal</label><input id="cp" name="cp" required pattern="[0-9]{5}"></div>
-          <div><label for="ville">Ville</label><input id="ville" name="ville" required></div>
-        </div>
-        <input type="hidden" id="qty" name="qty" value="1">
-        <button class="btn" type="submit" id="submitBtn">Je réserve le volant</button>
-        <p class="contact-bar">Ou appelez-moi : <a href="tel:+33744987853">07 44 98 78 53</a></p>
-        <p class="note">Aucun paiement n'est demandé sur cette page : je vous recontacte pour finaliser la vente (ou vous êtes redirigé vers le paiement sécurisé).</p>
-      </form>
+      <div class="buy-cta">
+        <h3>Intéressé ? Contactez-moi</h3>
+        <p>Appelez ou envoyez un SMS pour réserver le volant. Je réponds rapidement.</p>
+        <a class="btn" href="tel:+33744987853">Appeler : 07 44 98 78 53</a>
+        <p class="contact-bar" style="margin-top:18px;margin-bottom:0">Ou écrivez / SMS : <a href="tel:+33744987853">+33 7 44 98 78 53</a></p>
+      </div>
 
       <aside class="summary">
         <h3 style="margin-bottom:12px">Récapitulatif</h3>
         <ul>
-          <li><span>Thrustmaster T128 (neuf) <b id="sQty" hidden>1</b></span><span id="sSub">80,00 €</span></li>
-          <li><span>Livraison</span><span id="sShip">5,99 €</span></li>
-          <li><span>Total TTC</span><span id="sTotal">85,99 €</span></li>
+          <li><span>Thrustmaster T128 (neuf)</span><span>80,00 €</span></li>
+          <li><span>Livraison</span><span>5,99 €</span></li>
+          <li><span>Total TTC</span><span>85,99 €</span></li>
         </ul>
-        <p class="note" id="shipNote">Envoi soigné en France métropolitaine.</p>
+        <p class="note">Envoi soigné en France métropolitaine.</p>
       </aside>
     </div>
   </div>
@@ -222,47 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </footer>
 
 <script>
-/* ============ CONFIGURATION À MODIFIER ============ */
-const CONFIG = {
-  price: 80,                   // prix unitaire TTC
-  shipping: 5.99,              // frais de port
-  freeShippingFrom: 150,       // franco de port
-  // Option A (recommandée) : lien de paiement Stripe (https://dashboard.stripe.com/payment-links)
-  stripePaymentLink: "",       // ex: "https://buy.stripe.com/xxxxxxxx"
-  // Option B : e-mail pour recevoir les commandes si pas de Stripe
-  orderEmail: "contact@example.com"
-};
-/* ================================================== */
-
-const fmt = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
-const $ = id => document.getElementById(id);
-
-function update(){
-  const q = parseInt($("qty").value,10);
-  const sub = CONFIG.price*q;
-  const ship = sub >= CONFIG.freeShippingFrom ? 0 : CONFIG.shipping;
-  $("sQty").textContent = q;
-  $("sSub").textContent = fmt(sub);
-  $("sShip").textContent = ship===0 ? "Offerte" : fmt(ship);
-  $("sTotal").textContent = fmt(sub+ship);
-}
-$("priceHero").textContent = fmt(CONFIG.price);
-$("year").textContent = new Date().getFullYear();
-update();
-
-$("orderForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  if(CONFIG.stripePaymentLink){
-    const q = $("qty").value;
-    const url = new URL(CONFIG.stripePaymentLink);
-    url.searchParams.set("prefilled_email",$("email").value);
-    window.location.href = url.toString();
-    return;
-  }
-  const d = Object.fromEntries(new FormData(e.target));
-  const body = `Je souhaite acheter le Thrustmaster T128 neuf (80 €)\n\n${d.prenom} ${d.nom}\n${d.adresse}\n${d.cp} ${d.ville}\nTél : ${d.tel||"-"}\nE-mail : ${d.email}`;
-  window.location.href = `mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent("Commande Thrustmaster T128")}&body=${encodeURIComponent(body)}`;
-});
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>

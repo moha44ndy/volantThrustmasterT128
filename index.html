@@ -28,6 +28,11 @@ nav a:hover{color:var(--txt)}
 .btn:hover{background:var(--accent2);transform:translateY(-1px)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
 .btn.ghost:hover{border-color:var(--muted)}
+.phone{font-weight:700;color:var(--txt);text-decoration:none;white-space:nowrap}
+.phone:hover{color:var(--accent)}
+.contact-bar{margin-top:18px;color:var(--muted);font-size:1.05rem}
+.contact-bar a{color:var(--accent);font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:.02em}
+.contact-bar a:hover{text-decoration:underline}
 .hero{padding:70px 0 50px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .badge{display:inline-block;font-size:.8rem;color:var(--muted);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:18px}
@@ -86,6 +91,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <a href="#features">Atouts</a>
       <a href="#specs">Caractéristiques</a>
       <a href="#faq">FAQ</a>
+      <a class="keep phone" href="tel:+33744987853">07 44 98 78 53</a>
       <a class="keep" href="#acheter">Acheter</a>
     </nav>
   </div>
@@ -100,8 +106,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <p class="lead">Retour de force, pédalier magnétique et prise en main immédiate : le point d'entrée idéal pour piloter sur Gran Turismo 7, F1 et vos jeux de course préférés sur PlayStation.</p>
       <div class="cta">
         <a class="btn" href="#acheter">Commander maintenant</a>
-        <a class="btn ghost" href="#features">Voir les atouts</a>
+        <a class="btn ghost" href="tel:+33744987853">Appeler : 07 44 98 78 53</a>
       </div>
+      <p class="contact-bar">Contact direct : <a href="tel:+33744987853">+33 7 44 98 78 53</a></p>
       <div class="price-line">
         <span class="price" id="priceHero">80,00 €</span>
         <span class="stock">● Neuf – 1 seul exemplaire disponible</span>
@@ -176,6 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         </div>
         <input type="hidden" id="qty" name="qty" value="1">
         <button class="btn" type="submit" id="submitBtn">Je réserve le volant</button>
+        <p class="contact-bar">Ou appelez-moi : <a href="tel:+33744987853">07 44 98 78 53</a></p>
         <p class="note">Aucun paiement n'est demandé sur cette page : je vous recontacte pour finaliser la vente (ou vous êtes redirigé vers le paiement sécurisé).</p>
       </form>
 
@@ -208,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer>
   <div class="wrap">
     <div>© <span id="year"></span> – Vente d'un volant Thrustmaster T128 neuf</div>
-    <div><a href="mailto:contact@example.com">Contact</a></div>
+    <div>Contact : <a class="phone" href="tel:+33744987853">07 44 98 78 53</a></div>
     <div style="width:100%">Thrustmaster® est une marque de son propriétaire. Vente par un particulier, non affilié au fabricant.</div>
   </div>
 </footer>
